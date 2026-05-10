@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>いえカルテ プライバシーポリシー</title>
+    <meta name="description" content="いえカルテのプライバシーポリシーです。取得する情報、利用目的、写真・型番メモ、家族共有、広告、課金、外部サービスの利用などを掲載しています。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&amp;family=Noto+Serif+JP:wght@600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f4ee;
+            --paper: #fffdf8;
+            --ink: #24302d;
+            --muted: #66736f;
+            --green: #2e6549;
+            --blue: #5f83a8;
+            --line: rgba(36, 48, 45, 0.14);
+            --shadow: 0 20px 60px rgba(44, 58, 52, 0.12);
+            --max: 960px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+            color: var(--ink);
+            background:
+                linear-gradient(135deg, rgba(79, 138, 104, 0.12), transparent 32%),
+                linear-gradient(225deg, rgba(95, 131, 168, 0.12), transparent 28%),
+                var(--bg);
+            line-height: 1.9;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        a:hover,
+        a:focus-visible {
+            text-decoration: underline;
+            outline: none;
+        }
+
+        .container {
+            width: min(var(--max), calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(247, 244, 238, 0.92);
+            backdrop-filter: blur(18px);
+        }
+
+        .header-inner {
+            min-height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--ink);
+            font-weight: 800;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            color: #fff;
+            background: linear-gradient(145deg, var(--green), var(--blue));
+        }
+
+        .brand-mark svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            font-size: 0.92rem;
+        }
+
+        .hero {
+            padding: 64px 0 32px;
+        }
+
+        h1 {
+            font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+            font-size: clamp(2.3rem, 7vw, 4.5rem);
+            line-height: 1.18;
+            margin-bottom: 18px;
+        }
+
+        .lead {
+            max-width: 760px;
+            color: var(--muted);
+            font-size: 1.03rem;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .meta span {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 0 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.74);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        main {
+            padding: 28px 0 76px;
+        }
+
+        article {
+            padding: 34px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: rgba(255, 253, 248, 0.9);
+            box-shadow: var(--shadow);
+        }
+
+        section + section {
+            margin-top: 34px;
+            padding-top: 34px;
+            border-top: 1px solid var(--line);
+        }
+
+        h2 {
+            font-size: 1.42rem;
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+
+        h3 {
+            margin: 20px 0 8px;
+            font-size: 1.05rem;
+        }
+
+        p + p {
+            margin-top: 12px;
+        }
+
+        ul,
+        ol {
+            margin-top: 10px;
+            padding-left: 1.35em;
+        }
+
+        li + li {
+            margin-top: 8px;
+        }
+
+        footer {
+            padding: 34px 0 42px;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            background: #f0ece3;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                width: min(100% - 24px, var(--max));
+            }
+
+            .header-inner,
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                padding-bottom: 16px;
+            }
+
+            article {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="いえカルテ ホーム">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M5 14.5 16 5l11 9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.5 13.5v12h15v-12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 21.4h8M12 17.4h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>いえカルテ</span>
+            </a>
+            <nav aria-label="関連ページ">
+                <a href="index.html">トップ</a>
+                <a href="terms_of_service.html">利用規約</a>
+                <a href="mailto:contact@smaswi.com">お問い合わせ</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>プライバシーポリシー</h1>
+            <p class="lead">
+                本ポリシーは、いえカルテにおけるユーザー情報の取得、利用、保存、第三者提供、外部サービスの利用、広告および課金に関する取扱いを定めるものです。
+            </p>
+            <div class="meta">
+                <span>最終更新日：2026年5月10日</span>
+                <span>運営者：新冨健太</span>
+                <span>対象サービス：いえカルテ</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <article>
+                <section>
+                    <h2>第1条（適用範囲）</h2>
+                    <p>
+                        本ポリシーは、新冨健太（以下「運営者」といいます。）が提供するスマートフォンアプリ「いえカルテ」、関連ウェブサイト、関連機能およびこれらに付随するサービス（以下「本サービス」といいます。）に適用されます。
+                    </p>
+                    <p>
+                        本サービスは、掃除、フィルター交換、設備点検、防災備蓄、消耗品交換など、住まいのメンテナンスおよび家事ルーティンを管理するためのサービスです。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第2条（取得する情報）</h2>
+                    <p>運営者は、本サービスの機能、利用状況、ユーザー設定および権限許可の有無に応じて、以下の情報を取得する場合があります。すべてのユーザーから常にすべての情報を取得するものではありません。</p>
+                    <ul>
+                        <li>ユーザーID、匿名識別子、表示名、メールアドレス、認証情報、ログイン方式その他アカウントに関する情報</li>
+                        <li>住まいタイプ、ホーム名、部屋・場所・設備カテゴリ、登録したルーティンタスク、周期、前回実施日、次回目安、完了・スキップ・延期履歴、担当者、通知設定、休止設定その他ユーザーが入力または生成した情報</li>
+                        <li>写真・画像、設備の型番、保証書、手順メモ、購入先、注意事項、添付ファイルその他メンテメモに関する情報</li>
+                        <li>家族共有に関する招待、参加状態、権限、担当、ありがとうリアクション、代理完了履歴その他共有機能に関する情報</li>
+                        <li>端末情報、OS、アプリバージョン、言語、タイムゾーン、クラッシュログ、診断情報、操作ログ、アクセスログ、広告識別子、通知トークンその他サービス提供・改善に必要な技術情報</li>
+                        <li>Premiumその他有料機能の購入状態、購読状態、Entitlement、ストア上の取引識別子、決済処理結果その他課金関連情報。ただし、クレジットカード番号等の決済手段情報は、原則としてアプリストアまたは決済事業者が管理し、運営者は直接取得しません。</li>
+                        <li>お問い合わせ、アンケート、テスト機能、サポート対応等においてユーザーが提供した情報</li>
+                    </ul>
+                    <p>本サービスでは、住所入力を基本的な利用条件とはしません。ユーザーが任意で住所、建物名、設備写真等を入力または保存した場合、それらは生活情報として慎重に取り扱います。</p>
+                </section>
+
+                <section>
+                    <h2>第3条（取得方法）</h2>
+                    <ul>
+                        <li>ユーザーによる入力、撮影、画像選択、保存、共有、問い合わせその他の操作を通じて取得します。</li>
+                        <li>本サービスの利用、同期、通知、広告表示、課金確認、クラッシュ解析、アクセス解析等に伴い、自動的に取得する場合があります。</li>
+                        <li>Apple、Google、Supabase、RevenueCat、Google AdMob、Cloudflare、通知配信基盤その他の外部サービスから、本サービスの提供に必要な範囲で取得する場合があります。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>第4条（利用目的）</h2>
+                    <p>運営者は、取得したユーザー情報を以下の目的で利用します。</p>
+                    <ul>
+                        <li>本サービスの提供、本人確認、認証、ホーム管理、タスク管理、履歴管理、通知、同期、バックアップ、家族共有、メンテメモ、課金状態確認のため</li>
+                        <li>そろそろ度、家コンディション、今日のおすすめ、リカバリーモード、休止モード、月次レポート等の表示および計算のため</li>
+                        <li>写真・型番メモ、添付画像、サムネイル、画像配信、保存、削除、アクセス制御のため</li>
+                        <li>お問い合わせ対応、重要なお知らせ、規約・ポリシー変更、障害・メンテナンス情報等の連絡のため</li>
+                        <li>不正利用、権限外アクセス、規約違反、セキュリティ上の問題、決済上の問題の検知、防止、調査および対応のため</li>
+                        <li>利用状況の分析、機能改善、品質改善、クラッシュ解析、パフォーマンス改善、新機能開発、統計資料作成のため</li>
+                        <li>無料プラン向け広告の表示、広告効果測定、同意管理、広告不正防止のため</li>
+                        <li>法令、ガイドライン、プラットフォームルール、行政機関または裁判所の要請への対応のため</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>第5条（写真・型番メモの取扱い）</h2>
+                    <ul>
+                        <li>カメラおよび写真ライブラリは、設備写真、型番、保証書、交換手順、メンテ記録等を保存・表示するために使用します。</li>
+                        <li>写真・画像の利用には、端末OSが定める権限許可が必要となる場合があります。許可しない場合、一部機能を利用できないことがあります。</li>
+                        <li>アップロードされた画像は、Cloudflare R2、Cloudflare Imagesまたはこれらに類する画像保管・配信サービスに保存される場合があります。画像メタデータはSupabase等に保存される場合があります。</li>
+                        <li>家の内部写真、設備写真、型番写真は生活情報になり得るため、原則として公開されません。家族共有機能を利用する場合は、同じホームに参加するメンバーに表示されることがあります。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>第6条（家族共有）</h2>
+                    <p>
+                        ユーザーが家族共有機能を利用する場合、招待されたメンバーは、共有対象のホーム、カテゴリ、タスク、履歴、担当、メンテメモ、写真等を閲覧または編集できる場合があります。表示範囲や権限は、サービス上の設定およびプラン条件に従います。
+                    </p>
+                    <p>
+                        共有する情報には、生活習慣、設備状況、在宅管理に関する情報が含まれる場合があります。招待、権限付与、共有範囲の設定はユーザーの責任で行ってください。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第7条（通知）</h2>
+                    <p>
+                        本サービスは、今日のおすすめ、そろそろ通知、週次まとめ、家族の完了通知、重要なお知らせ等を送信するため、通知トークン、通知設定、端末情報を利用する場合があります。通知は端末設定またはアプリ内設定から停止できます。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第8条（広告・トラッキング）</h2>
+                    <ul>
+                        <li>無料プランでは、Google AdMob等を利用してバナー広告を表示する場合があります。</li>
+                        <li>Premiumが有効な場合、設計上、広告を非表示にし、広告リクエストを送信しない方針です。</li>
+                        <li>広告表示、効果測定、同意管理、不正防止のため、広告識別子、端末情報、利用状況、概略地域等が利用される場合があります。</li>
+                        <li>iOSのApp Tracking Transparency、GoogleのUser Messaging Platform、各地域の法令またはプラットフォームルールに基づき、必要な同意取得または設定画面を表示する場合があります。</li>
+                        <li>ユーザーは端末OS、アプリ内設定または各外部サービスの設定により、広告識別子の利用制限、トラッキング許可の変更、パーソナライズ広告の制限等を行える場合があります。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>第9条（外部サービス・委託先）</h2>
+                    <p>運営者は、本サービスの提供に必要な範囲で、以下の外部サービスまたはこれらに類するサービスを利用する場合があります。</p>
+                    <ul>
+                        <li>Supabase：認証、データベース、Edge Functions、権限制御</li>
+                        <li>Cloudflare R2 / Cloudflare Images：画像保管、サムネイル、画像配信</li>
+                        <li>RevenueCat：購読状態、Entitlement、購入復元、課金関連Webhook</li>
+                        <li>Apple App Store / Google Play：アプリ配信、アプリ内課金、購入管理</li>
+                        <li>Google AdMob / Google UMP / Firebase等：広告、同意管理、分析、クラッシュ解析、通知</li>
+                        <li>APNs / FCM：プッシュ通知配信</li>
+                        <li>メール、問い合わせ管理、ホスティング、アクセス解析、障害監視等の運営支援サービス</li>
+                    </ul>
+                    <p>外部サービスでは、各事業者の利用規約およびプライバシーポリシーが適用される場合があります。</p>
+                </section>
+
+                <section>
+                    <h2>第10条（第三者提供）</h2>
+                    <p>運営者は、次の場合を除き、個人情報を第三者に提供しません。</p>
+                    <ul>
+                        <li>ユーザーの同意がある場合</li>
+                        <li>家族共有等、ユーザーの操作または設定に基づき共有される場合</li>
+                        <li>本サービスの提供に必要な範囲で外部サービスまたは委託先に取り扱いを委託する場合</li>
+                        <li>法令に基づく場合、または行政機関、裁判所、捜査機関等から適法な要請を受けた場合</li>
+                        <li>人の生命、身体または財産の保護のために必要で、本人の同意を得ることが困難な場合</li>
+                        <li>事業譲渡、法人化、合併、会社分割、事業承継その他これらに類する取引に伴い承継される場合</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>第11条（国外での取扱い）</h2>
+                    <p>
+                        運営者が利用する外部サービスまたは委託先は、日本国外に所在する事業者、または日本国外のサーバー・データセンターを利用する事業者である場合があります。運営者は、外国にある第三者への提供に関して法令上必要な対応が求められる場合、同意取得、情報提供、契約上の措置その他必要な措置を講じます。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第12条（統計情報・匿名化情報）</h2>
+                    <p>
+                        運営者は、取得した情報をもとに、特定の個人を識別できない統計情報、集計情報、匿名化情報または分析結果を作成し、サービス改善、品質向上、新機能開発、資料作成、広告効果測定、事業上の検討のために利用する場合があります。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第13条（安全管理措置）</h2>
+                    <p>
+                        運営者は、ユーザー情報への不正アクセス、漏えい、滅失、毀損、改ざん、不正利用等を防止するため、事業規模、取扱情報の性質、利用する外部サービス、技術的状況等を踏まえ、合理的に必要かつ適切な安全管理措置を講じるよう努めます。
+                    </p>
+                    <p>
+                        ただし、インターネット通信、端末、OS、外部サービス、ユーザーの管理状況等の性質上、本サービスまたはユーザー情報の完全な安全性、継続性、正確性、可用性を保証するものではありません。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第14条（保存期間・削除）</h2>
+                    <ul>
+                        <li>運営者は、利用目的の達成に必要な期間、ユーザー情報を保存します。</li>
+                        <li>ユーザーがアカウント、ホーム、タスク、写真、メンテメモ等を削除した場合、運営者は合理的な期間内に対象データの削除、匿名化、利用停止その他適切な措置を講じます。</li>
+                        <li>法令、会計、セキュリティ、不正利用防止、紛争対応、バックアップ、外部サービス仕様上の理由により、一定期間情報を保持する場合があります。</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>第15条（ユーザーの請求）</h2>
+                    <p>
+                        ユーザーは、法令に基づき、運営者が保有する個人データについて、開示、訂正、追加、削除、利用停止、第三者提供停止等を請求できる場合があります。請求を行う場合は、第20条のお問い合わせ窓口までご連絡ください。
+                    </p>
+                    <p>
+                        運営者は、本人確認に必要な情報の提出を求めることがあります。本人確認ができない場合、法令上応じる義務がない場合、第三者の権利利益を害するおそれがある場合、不正利用防止・セキュリティ・紛争対応上支障がある場合、または過大な負担を伴う場合、請求の全部または一部に応じないことがあります。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第16条（未成年の利用）</h2>
+                    <p>
+                        未成年のユーザーは、必要に応じて親権者その他法定代理人の同意を得たうえで本サービスを利用してください。運営者は、法令またはプラットフォームルールに基づき必要な場合、利用制限その他の措置を講じることがあります。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第17条（外部リンク）</h2>
+                    <p>
+                        本サービスまたは関連ウェブサイトから外部サイト、アプリストア、広告、外部サービス等へ移動した場合、移動先のサービスにおける情報の取扱いについては、当該第三者の規約およびプライバシーポリシーが適用されます。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第18条（本ポリシーの変更）</h2>
+                    <p>
+                        運営者は、法令の変更、サービス内容の変更、外部サービスの変更、データの取扱方法の変更、事業上の必要その他の理由により、本ポリシーを変更することがあります。重要な変更を行う場合は、本サービス上、関連ウェブサイト上、アプリ内通知、メールその他適切な方法で周知します。
+                    </p>
+                    <p>
+                        法令上、個別の同意が必要となる変更については、運営者は法令に従い、同意取得その他必要な手続を行います。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第19条（法令遵守）</h2>
+                    <p>
+                        運営者は、個人情報の保護に関する法律その他関係法令、ガイドラインおよびプラットフォームルールを踏まえ、ユーザー情報を適切に取り扱うよう努めます。
+                    </p>
+                </section>
+
+                <section>
+                    <h2>第20条（お問い合わせ）</h2>
+                    <p>本ポリシーに関するお問い合わせ、個人情報に関する請求、苦情または相談は、以下の窓口までご連絡ください。</p>
+                    <p><strong>運営者</strong> 新冨健太</p>
+                    <p><strong>E-mail</strong> <a href="mailto:contact@smaswi.com">contact@smaswi.com</a></p>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 いえカルテ</p>
+            <div class="footer-links">
+                <a href="index.html">トップ</a>
+                <a href="terms_of_service.html">利用規約</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

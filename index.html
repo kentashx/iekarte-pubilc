@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>いえカルテ | 家のそろそろを、カルテに。</title>
+    <meta name="description" content="いえカルテは、掃除、換気フィルター交換、設備点検、防災備蓄、消耗品交換など、住まいの低頻度メンテをやさしく思い出せる家事ルーティン管理アプリです。">
+    <meta property="og:site_name" content="いえカルテ">
+    <meta property="og:title" content="いえカルテ | 家のそろそろを、カルテに。">
+    <meta property="og:description" content="最後にやった日から、家の“そろそろ”を知らせる住まいメンテ・家事ルーティン管理アプリ。">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="いえカルテ | 家のそろそろを、カルテに。">
+    <meta name="twitter:description" content="掃除、フィルター交換、設備点検、防災備蓄まで。家の状態をやさしく見える化します。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&amp;family=Noto+Serif+JP:wght@600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f4ee;
+            --paper: #fffdf8;
+            --paper-strong: #ffffff;
+            --ink: #24302d;
+            --muted: #66736f;
+            --green: #4f8a68;
+            --green-deep: #2e6549;
+            --mint: #dceee3;
+            --blue: #5f83a8;
+            --amber: #d89f4b;
+            --coral: #d77b67;
+            --line: #ded8cc;
+            --line-soft: rgba(36, 48, 45, 0.12);
+            --shadow: 0 24px 70px rgba(44, 58, 52, 0.16);
+            --shadow-soft: 0 16px 36px rgba(44, 58, 52, 0.1);
+            --max: 1120px;
+            --radius: 8px;
+            --radius-lg: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+            color: var(--ink);
+            background:
+                linear-gradient(135deg, rgba(79, 138, 104, 0.13), transparent 34%),
+                linear-gradient(225deg, rgba(95, 131, 168, 0.14), transparent 30%),
+                var(--bg);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(var(--max), calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid rgba(36, 48, 45, 0.08);
+            background: rgba(247, 244, 238, 0.9);
+            backdrop-filter: blur(18px);
+        }
+
+        .header-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: #fff;
+            background: linear-gradient(145deg, var(--green), var(--blue));
+            box-shadow: var(--shadow-soft);
+        }
+
+        .brand-mark svg {
+            width: 27px;
+            height: 27px;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 1.18rem;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 42px;
+            padding: 0 14px;
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-weight: 700;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav a:hover,
+        .nav a:focus-visible {
+            color: var(--green-deep);
+            background: rgba(79, 138, 104, 0.12);
+            outline: none;
+        }
+
+        .hero {
+            min-height: calc(100svh - 76px);
+            display: grid;
+            align-items: center;
+            padding: 64px 0 82px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 76px 0 auto;
+            height: calc(100svh - 76px);
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(247, 244, 238, 0.86) 0%, rgba(247, 244, 238, 0.62) 45%, rgba(247, 244, 238, 0.18) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%23eef3ec'/%3E%3Cg fill='none' stroke='%2396b5a2' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' opacity='.42'%3E%3Cpath d='M120 520 420 270 710 520'/%3E%3Cpath d='M260 500v-160h318v160'/%3E%3Cpath d='M760 560c70-170 235-255 360-210'/%3E%3Cpath d='M820 475h150M835 535h205'/%3E%3C/g%3E%3Cg fill='%23f6d9a9' opacity='.58'%3E%3Ccircle cx='940' cy='180' r='72'/%3E%3Ccircle cx='1054' cy='253' r='38'/%3E%3C/g%3E%3Cg fill='%236b8fb4' opacity='.18'%3E%3Crect x='115' y='610' width='960' height='36' rx='18'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(330px, 430px);
+            gap: 68px;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+            font-size: clamp(3.3rem, 8vw, 6.8rem);
+            line-height: 1.05;
+            font-weight: 700;
+            max-width: 7.5em;
+        }
+
+        .hero-copy {
+            margin-top: 28px;
+            max-width: 650px;
+            color: #40504c;
+            font-size: clamp(1.06rem, 2vw, 1.24rem);
+            line-height: 2;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            padding: 0 22px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-weight: 800;
+            line-height: 1;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .button.primary {
+            color: #fff;
+            background: var(--green-deep);
+            box-shadow: 0 14px 28px rgba(46, 101, 73, 0.24);
+        }
+
+        .button.secondary {
+            color: var(--green-deep);
+            background: rgba(255, 255, 255, 0.72);
+            border-color: rgba(46, 101, 73, 0.2);
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .launch-note {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .phone {
+            width: min(100%, 398px);
+            margin-left: auto;
+            border-radius: 36px;
+            padding: 14px;
+            background: #20312d;
+            box-shadow: var(--shadow);
+            transform: rotate(2deg);
+        }
+
+        .phone-screen {
+            min-height: 690px;
+            border-radius: 26px;
+            overflow: hidden;
+            background: #f7f4ee;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+        }
+
+        .app-top {
+            padding: 28px 24px 18px;
+            color: #fff;
+            background: linear-gradient(150deg, #386a50 0%, #5f83a8 100%);
+        }
+
+        .app-top small {
+            display: block;
+            font-weight: 700;
+            opacity: 0.82;
+        }
+
+        .app-top strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .app-top p {
+            margin-top: 10px;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            opacity: 0.94;
+        }
+
+        .screen-section {
+            padding: 20px;
+        }
+
+        .screen-section h2 {
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .task-list,
+        .category-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .task-row {
+            display: grid;
+            grid-template-columns: 72px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #fffdf8;
+            border: 1px solid var(--line-soft);
+        }
+
+        .done-button {
+            min-height: 34px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background: var(--green);
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .task-row strong,
+        .category-row strong {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        .task-row span,
+        .category-row span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .time {
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .category-row {
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.74);
+            border: 1px solid var(--line-soft);
+        }
+
+        .category-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            background: var(--mint);
+        }
+
+        .status {
+            min-width: 86px;
+            text-align: right;
+            color: var(--green-deep);
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .section {
+            padding: 96px 0;
+        }
+
+        .section.alt {
+            background: rgba(255, 253, 248, 0.72);
+            border-top: 1px solid rgba(36, 48, 45, 0.07);
+            border-bottom: 1px solid rgba(36, 48, 45, 0.07);
+        }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: minmax(0, 0.78fr) minmax(280px, 0.52fr);
+            gap: 44px;
+            align-items: end;
+            margin-bottom: 38px;
+        }
+
+        .section h2 {
+            font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+            font-size: clamp(2rem, 4vw, 3.8rem);
+            line-height: 1.22;
+            font-weight: 700;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 1.02rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .feature {
+            min-height: 250px;
+            padding: 24px;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            background: var(--paper);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .feature svg {
+            width: 36px;
+            height: 36px;
+            color: var(--green-deep);
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            font-size: 1.18rem;
+            line-height: 1.5;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .template {
+            min-height: 150px;
+            padding: 18px;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            background: var(--paper-strong);
+        }
+
+        .template span {
+            display: inline-grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            background: #eef4f0;
+            font-size: 1.2rem;
+        }
+
+        .template strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .template p {
+            color: var(--muted);
+            font-size: 0.86rem;
+            line-height: 1.7;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(340px, 0.75fr);
+            gap: 54px;
+            align-items: center;
+        }
+
+        .recovery-panel {
+            padding: 26px;
+            border-radius: var(--radius-lg);
+            color: #f8fbf8;
+            background: linear-gradient(145deg, #314b45, #5f83a8);
+            box-shadow: var(--shadow);
+        }
+
+        .recovery-panel h3 {
+            font-size: 1.45rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .recovery-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .recovery-options div {
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .recovery-options strong {
+            display: block;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .recovery-options span {
+            display: block;
+            margin-top: 4px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.86rem;
+        }
+
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .plan {
+            padding: 28px;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            background: var(--paper-strong);
+        }
+
+        .plan.premium {
+            color: #f8fbf8;
+            background: linear-gradient(145deg, #2e6549, #385f77);
+            box-shadow: var(--shadow);
+        }
+
+        .plan h3 {
+            font-size: 1.35rem;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .plan p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .plan.premium p {
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .plan ul {
+            display: grid;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .plan li {
+            position: relative;
+            padding-left: 26px;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        .plan li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.58em;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--amber);
+        }
+
+        .plan.premium li::before {
+            background: #f5d799;
+        }
+
+        .privacy-band {
+            padding: 36px;
+            border-radius: var(--radius-lg);
+            background: #21302d;
+            color: #f7f4ee;
+            display: grid;
+            grid-template-columns: minmax(0, 0.72fr) minmax(260px, 0.38fr);
+            gap: 34px;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .privacy-band h2 {
+            font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .privacy-band p {
+            color: rgba(255, 255, 255, 0.76);
+        }
+
+        .privacy-list {
+            display: grid;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .privacy-list li {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .site-footer {
+            padding: 42px 0 46px;
+            color: var(--muted);
+            background: #f0ece3;
+            border-top: 1px solid rgba(36, 48, 45, 0.09);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-weight: 700;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus-visible {
+            color: var(--green-deep);
+            outline: none;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-grid,
+            .section-head,
+            .split,
+            .privacy-band {
+                grid-template-columns: 1fr;
+            }
+
+            .phone {
+                margin: 14px auto 0;
+                transform: none;
+            }
+
+            .feature-grid,
+            .plan-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .template-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                width: min(100% - 24px, var(--max));
+            }
+
+            .header-inner {
+                min-height: 66px;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .hero-bg {
+                top: 66px;
+            }
+
+            .hero {
+                padding: 46px 0 64px;
+            }
+
+            .hero-grid {
+                gap: 40px;
+            }
+
+            h1 {
+                font-size: clamp(3rem, 18vw, 4.8rem);
+                max-width: 6.6em;
+            }
+
+            .hero-copy {
+                font-size: 1rem;
+            }
+
+            .actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .phone {
+                width: min(100%, 360px);
+                padding: 10px;
+                border-radius: 30px;
+            }
+
+            .phone-screen {
+                min-height: 610px;
+                border-radius: 22px;
+            }
+
+            .task-row {
+                grid-template-columns: 64px minmax(0, 1fr);
+            }
+
+            .task-row .time {
+                grid-column: 2;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .template-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-band,
+            .recovery-panel,
+            .plan,
+            .feature {
+                padding: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="いえカルテ ホーム">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" role="img">
+                        <path d="M5 14.5 16 5l11 9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.5 13.5v12h15v-12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 21.4h8M12 17.4h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>いえカルテ</span>
+            </a>
+            <nav class="nav" aria-label="主要ナビゲーション">
+                <a href="#features">特徴</a>
+                <a href="#templates">テンプレート</a>
+                <a href="#plans">プラン</a>
+                <a href="privacy_policy.html">プライバシー</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div>
+                    <h1 id="hero-title">いえカルテ</h1>
+                    <p class="hero-copy">
+                        家の“そろそろ”を、カルテに。掃除、換気フィルター交換、設備点検、防災備蓄、消耗品交換まで、最後にやった日から次の目安をやさしく知らせます。
+                    </p>
+                    <div class="actions">
+                        <a class="button primary" href="#features">できることを見る</a>
+                        <a class="button secondary" href="#plans">プランを見る</a>
+                    </div>
+                    <p class="launch-note">iOS / Android アプリとして準備中です。公開情報はこのページで更新します。</p>
+                </div>
+
+                <div class="phone" aria-label="いえカルテのホーム画面イメージ">
+                    <div class="phone-screen">
+                        <div class="app-top">
+                            <small>おうちのコンディション</small>
+                            <strong>82%</strong>
+                            <p>換気まわりが少しそろそろです。今日は3つだけで大丈夫です。</p>
+                        </div>
+                        <div class="screen-section">
+                            <h2>今日やるならこの3つ</h2>
+                            <div class="task-list">
+                                <div class="task-row">
+                                    <span class="done-button">やった</span>
+                                    <div>
+                                        <strong>浴室乾燥フィルター</strong>
+                                        <span>前回から31日</span>
+                                    </div>
+                                    <span class="time">5分</span>
+                                </div>
+                                <div class="task-row">
+                                    <span class="done-button">やった</span>
+                                    <div>
+                                        <strong>給気口フィルター</strong>
+                                        <span>今週やると安心</span>
+                                    </div>
+                                    <span class="time">3分</span>
+                                </div>
+                                <div class="task-row">
+                                    <span class="done-button">やった</span>
+                                    <div>
+                                        <strong>防災備蓄チェック</strong>
+                                        <span>水と電池を確認</span>
+                                    </div>
+                                    <span class="time">10分</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="screen-section">
+                            <h2>カテゴリ</h2>
+                            <div class="category-list">
+                                <div class="category-row">
+                                    <span class="category-icon">換</span>
+                                    <div>
+                                        <strong>換気</strong>
+                                        <span>24時間換気・給気口</span>
+                                    </div>
+                                    <span class="status">2件</span>
+                                </div>
+                                <div class="category-row">
+                                    <span class="category-icon">水</span>
+                                    <div>
+                                        <strong>水回り</strong>
+                                        <span>浴室・洗面・浄水器</span>
+                                    </div>
+                                    <span class="status">いい感じ</span>
+                                </div>
+                                <div class="category-row">
+                                    <span class="category-icon">備</span>
+                                    <div>
+                                        <strong>防災</strong>
+                                        <span>備蓄・電池・期限</span>
+                                    </div>
+                                    <span class="status">そろそろ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-head">
+                    <h2>カレンダーに追われない、家の状態管理。</h2>
+                    <p>期限切れで責めるのではなく、場所・設備ごとの「そろそろ度」で判断しやすくします。完了すると家のコンディションが回復し、見えないメンテが履歴に残ります。</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature">
+                        <svg viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M6 17h20M8 10h16M10 24h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M7 17c2.5-5 5.5-7.5 9-7.5S22.5 12 25 17c-2.5 5-5.5 7.5-9 7.5S9.5 22 7 17Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                        </svg>
+                        <h3>そろそろ度で優先度がわかる</h3>
+                        <p>最終実施日と周期から、いい感じ、そろそろ、今週やると安心を表示。赤い警告で埋め尽くさない設計です。</p>
+                    </article>
+                    <article class="feature">
+                        <svg viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M7 8h18v18H7z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+                            <path d="M11 15.5 15 19l7-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h3>ホームからワンタップ完了</h3>
+                        <p>今日のおすすめは最大3件。浴室乾燥フィルター、給気口、防災備蓄などを一覧からすぐ完了できます。</p>
+                    </article>
+                    <article class="feature">
+                        <svg viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M8 8h16v16H8z" fill="none" stroke="currentColor" stroke-width="2.3"/>
+                            <path d="M12 13h8M12 17h8M12 21h5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                        </svg>
+                        <h3>履歴とメンテメモが残る</h3>
+                        <p>前回実施日、スキップ、担当、型番や交換手順のメモまで、家のカルテとしてあとから見返せます。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alt" id="templates">
+            <div class="container">
+                <div class="section-head">
+                    <h2>日本の住まいに合わせたテンプレート。</h2>
+                    <p>初期設定では住まいタイプと設備を選ぶだけ。忘れがちな低頻度メンテを、暮らしに合わせて提案します。</p>
+                </div>
+                <div class="template-grid">
+                    <article class="template">
+                        <span>換</span>
+                        <strong>換気</strong>
+                        <p>24時間換気、給気口、全熱交換器。</p>
+                    </article>
+                    <article class="template">
+                        <span>水</span>
+                        <strong>水回り</strong>
+                        <p>浴室乾燥、排水口、浄水器カートリッジ。</p>
+                    </article>
+                    <article class="template">
+                        <span>家</span>
+                        <strong>家電</strong>
+                        <p>エアコン、洗濯機、加湿器、給湯器。</p>
+                    </article>
+                    <article class="template">
+                        <span>備</span>
+                        <strong>防災</strong>
+                        <p>備蓄水、非常食、電池、持ち出し袋。</p>
+                    </article>
+                    <article class="template">
+                        <span>戸</span>
+                        <strong>戸建て</strong>
+                        <p>雨樋、外回り、庭、屋外設備。</p>
+                    </article>
+                    <article class="template">
+                        <span>書</span>
+                        <strong>書類・更新</strong>
+                        <p>保証書、点検期限、契約更新。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container split">
+                <div>
+                    <h2>できなかった日からも、戻りやすく。</h2>
+                    <p class="hero-copy">
+                        いえカルテは「未達成」や「期限切れ」で追い詰めません。タスクが溜まったときは、今日は3つだけ、今週に分ける、今回はスキップの選択肢で再開できます。
+                    </p>
+                </div>
+                <div class="recovery-panel">
+                    <h3>リカバリーモード</h3>
+                    <div class="recovery-options">
+                        <div>
+                            <strong>今日は3つだけ</strong>
+                            <span>優先度が高く、短時間で終わるものから。</span>
+                        </div>
+                        <div>
+                            <strong>今週に分ける</strong>
+                            <span>換気、水回り、防災を無理なく分散。</span>
+                        </div>
+                        <div>
+                            <strong>今回はスキップ</strong>
+                            <span>仕切り直して、次の目安を再計算。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alt" id="plans">
+            <div class="container">
+                <div class="section-head">
+                    <h2>無料でも始められて、育てたくなったらPremiumへ。</h2>
+                    <p>家のそろそろを管理する基本機能は無料で提供予定です。家族共有や写真・型番メモなど、長く使うほど価値が出る機能をPremiumで提供します。</p>
+                </div>
+                <div class="plan-grid">
+                    <article class="plan">
+                        <h3>Free</h3>
+                        <p>まずは自宅の基本メンテを管理。</p>
+                        <ul>
+                            <li>1ホーム</li>
+                            <li>タスク30件まで</li>
+                            <li>基本テンプレート</li>
+                            <li>そろそろ度と通知</li>
+                            <li>基本リカバリーモード</li>
+                            <li>低侵襲なバナー広告</li>
+                        </ul>
+                    </article>
+                    <article class="plan premium">
+                        <h3>Premium</h3>
+                        <p>家族や複数の住まいまで、家のメンテ帳を育てるプラン。</p>
+                        <ul>
+                            <li>タスク数無制限</li>
+                            <li>広告非表示</li>
+                            <li>家族共有、担当、ありがとう</li>
+                            <li>複数ホーム</li>
+                            <li>写真・型番メモ</li>
+                            <li>履歴無制限、月次レポート、CSVエクスポート</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="privacy-band">
+                    <div>
+                        <h2>住所入力を前提にしない、ローカルファースト設計。</h2>
+                        <p>基本操作は端末内でも使える方針です。写真や型番メモはユーザーの操作と許可に基づき保存し、家族共有は招待制で扱います。</p>
+                    </div>
+                    <ul class="privacy-list">
+                        <li>住所入力は基本不要</li>
+                        <li>写真はメンテメモ用途</li>
+                        <li>家族共有は招待制</li>
+                        <li>Premiumでは広告リクエストを停止</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>いえカルテ</strong>
+                <p>家の“そろそろ”を、カルテに。</p>
+            </div>
+            <div class="footer-links">
+                <a href="privacy_policy.html">プライバシーポリシー</a>
+                <a href="terms_of_service.html">利用規約</a>
+                <a href="mailto:contact@smaswi.com">お問い合わせ</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
